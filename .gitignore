@@ -1,0 +1,48 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+dist/
+*.egg-info/
+.DS_Store
+
+# --- Patient / scan data: keep repository source + docs only ---
+# DICOM and PACS-style filenames
+*.dcm
+*.DCM
+*.dicom
+DICOMDIR
+*.IMA
+*.ima
+
+# Volumetric / research formats
+*.nii
+*.nii.gz
+*.hdr
+*.img
+*.mha
+*.mhd
+*.nrrd
+*.fdf
+*.mnc
+*.mgz
+*.mgh
+
+# Raster exports (slice montages, XR/CR plates, screenshots of studies)
+*.png
+*.jpg
+*.jpeg
+*.jfif
+*.tif
+*.tiff
+*.bmp
+*.webp
+
+# Typical folders if raw data is copied in-tree (DiscN = optical disc dumps)
+data/
+dicom/
+scans/
+raw/
+mri-scans/
+Disc*/

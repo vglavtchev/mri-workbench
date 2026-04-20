@@ -1,0 +1,35 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "mri-workbench"
+version = "0.1.0"
+description = "Load MRI (DICOM / NIfTI), visualize (napari or matplotlib), run ML analysis (MONAI-ready)."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+dependencies = [
+  "numpy>=1.26",
+  "nibabel>=5.2",
+  "pydicom>=2.4",
+  "SimpleITK>=2.3",
+  "matplotlib>=3.8",
+]
+
+[project.optional-dependencies]
+viz = ["napari[all]>=0.5"]
+ml = ["torch>=2.2", "monai>=1.3"]
+all = ["napari[all]>=0.5", "torch>=2.2", "monai>=1.3"]
+dev = ["ruff>=0.6", "pytest>=8.0"]
+
+[project.scripts]
+mri-view = "mri_workbench.cli:main"
+mri-dicom-inventory = "mri_workbench.dicom_inventory:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/mri_workbench"]
+
+[tool.ruff]
+line-length = 100
+src = ["src"]
